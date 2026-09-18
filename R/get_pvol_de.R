@@ -10,11 +10,15 @@ get_pvol_de <- function(radar, time, ..., call = rlang::caller_env()) {
     call = call
   )
   urls <- c(
+    glue::glue(getOption(
+      "getRad.de_url_format_simple",
+      default = "https://opendata.dwd.de/weather/radar/sites/sweep_vol_{c('z','v')}/{substr(radar,3,5)}/hdf5/filter_simple/"
+    )),
     glue::glue(
-      "https://opendata.dwd.de/weather/radar/sites/sweep_vol_{c('z','v')}/{substr(radar,3,5)}/hdf5/filter_simple/"
-    ),
-    glue::glue(
-      "https://opendata.dwd.de/weather/radar/sites/sweep_vol_{c('rhohv','phidp','zdr')}/{substr(radar,3,5)}/unfiltered/"
+      getOption(
+        "getRad.de_url_format_unfiltered",
+        default = "https://opendata.dwd.de/weather/radar/sites/sweep_vol_{c('rhohv','phidp','zdr')}/{substr(radar,3,5)}/unfiltered/"
+      )
     )
   )
 
@@ -75,6 +79,7 @@ get_pvol_de <- function(radar, time, ..., call = rlang::caller_env()) {
   pvol <- withr::with_tempdir({
     files_to_get$resp <- files_to_get$req |>
       httr2::req_perform_parallel(
+        progress = getOption("getRad.progress"),
         paths = replicate(
           length(files_to_get$req),
           tempfile(fileext = ".h5", tmpdir = getwd())
@@ -176,6 +181,7 @@ list_to_scan <- function(x, param) {
   xx
 }
 
+
 read_scan <- function(
   file,
   scan = "dataset1",
@@ -189,6 +195,7 @@ read_scan <- function(
 ) {
   rlang::check_installed("rhdf5", call = call)
   h5struct <- rhdf5::h5ls(file, all = TRUE)
+  h5struct_df <- h5struct
   groups <- h5struct[h5struct$group == paste("/", scan, sep = ""), ]$name
   groups <- groups[grep("data", groups)]
   dtypes <- h5struct[
@@ -218,6 +225,14 @@ read_scan <- function(
   attribs.how <- attribs.what <- attribs.where <- NULL
   if ("how" %in% h5struct) {
     attribs.how <- rhdf5::h5readAttributes(file, paste(scan, "/how", sep = ""))
+  } else if (
+    sum("how" == h5struct_df$name) == 1 &&
+      h5struct_df$group["how" == h5struct_df$name] == "/"
+  ) {
+    attribs.how <- rhdf5::h5readAttributes(
+      file,
+      "/how"
+    )
   }
   if ("what" %in% h5struct) {
     attribs.what <- rhdf5::h5readAttributes(
@@ -258,7 +273,12 @@ read_scan <- function(
   )
   quantities <- lapply(quantities, "[[", "quantity")
   names(quantities) <- quantityNames
-  if (is.null(attribs.how$wavelength)) {
+  if (
+    is.null(attribs.how$wavelength) &&
+      is.list(attributes) &&
+      is.list(attributes$how) &&
+      !is.null(attributes$how$wavelength)
+  ) {
     attribs.how$wavelength <- attributes$how$wavelength
   }
   output <- list(
@@ -311,11 +331,7 @@ rr <- function(
   attributes(data)$param <- as.character(attr$quantity)
   attributes(data)$conversion <- conversion
   list(
-    quantityName = paste0(
-      strsplit(file, "_")[[1]][6],
-      "_",
-      basename(dirname(file))
-    ),
+    quantityName = as.character(attr$quantity),
     quantity = data
   )
 }

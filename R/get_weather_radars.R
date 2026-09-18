@@ -22,9 +22,10 @@
 #'    This can also be useful if you want to force a refresh of the cache.
 #' @param ... Additional arguments passed on to reading functions per source,
 #'   currently not used.
-#' @return A sf or tibble with weather radar metadata. In all cases the column `source` is
-#' added to indicate the source of the data and `radar` to show the radar identifiers
-#'  used in other functions like [get_pvol()] and [get_vpts()].
+#' @returns A sf or tibble with weather radar metadata. In all cases the column
+#'   `source` is added to indicate the source of the data and `radar` to show
+#'   the radar identifiers used in other functions like [get_pvol()] and
+#'   [get_vpts()].
 #' @export
 #' @examplesIf interactive()
 #' # Get radar metadata from OPERA
@@ -186,7 +187,10 @@ get_weather_radars_nexrad <- function(
 ) {
   #  https://www.ncei.noaa.gov/access/homr/reports
   file_content <- httr2::request(
-    "https://www.ncei.noaa.gov/access/homr/file/nexrad-stations.txt"
+    getOption(
+      "getRad.nexrad_stations_url",
+      default = "https://www.ncei.noaa.gov/access/homr/file/nexrad-stations.txt"
+    )
   ) |>
     req_user_agent_getrad() |>
     req_retry_getrad(transient_statuses = 503L) |>

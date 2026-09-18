@@ -4,7 +4,7 @@
 #'
 #' @param radar Optional. Character vector of radars to get coverage for.
 #' @param year Optional. Integer vector of years to get coverage for.
-#' @return A tibble with RMI data coverage.
+#' @returns A tibble with RMI data coverage.
 #' @noRd
 #' @examplesIf interactive()
 #' # Get coverage for all radars and years
@@ -27,9 +27,10 @@ get_vpts_coverage_rmi <- function(
     call = call
   )
 
-  base_url <-
-    "https://opendata.meteo.be/ftp/observations/radar/vbird"
-
+  base_url <- getOption(
+    "getRad.rmi_url",
+    default = "https://opendata.meteo.be/ftp/observations/radar/vbird"
+  )
   found_radars <- get_element_regex(
     get_html(base_url, call = call),
     "[a-z]{5}(?=\\/)"

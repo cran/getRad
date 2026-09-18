@@ -4,9 +4,8 @@
 #' https://opendata.meteo.be/geonetwork/srv/eng/catalog.search#/metadata/RMI_DATASET_CROW).
 #'
 #' @inheritParams get_vpts_aloft
-#' @return A tibble with VPTS data.
+#' @returns A tibble with VPTS data.
 #' @noRd
-
 get_vpts_rmi <- function(radar_odim_code, rounded_interval) {
   # Check the coverage for data availability
   coverage <- get_vpts_coverage_rmi(
@@ -35,7 +34,10 @@ get_vpts_rmi <- function(radar_odim_code, rounded_interval) {
   # Build the potential path for the rmi fwf files
 
   rmi_urls <- file.path(
-    "https://opendata.meteo.be/ftp",
+    getOption(
+      "getRad.rmi_url_ftp",
+      default = "https://opendata.meteo.be/ftp"
+    ),
     filtered_coverage$directory,
     filtered_coverage$file
   )

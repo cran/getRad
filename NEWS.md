@@ -1,3 +1,9 @@
+# getRad 0.4.0
+
+* Implement reading data from the opera open radar data (#170).
+* Use options for urls so they can be changes without a package update (#120).
+* Add `getRad.progress` option to silence progress.
+
 # getRad 0.3.0
 
 * Implement download of `vpts` data from birdcast by Alexander Tedeschi. 
