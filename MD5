@@ -1,7 +1,7 @@
-7e3932c5565b4d1363d8079bdd14a947 *DESCRIPTION
+7ce97421d6da11d406bddda26ea4de9f *DESCRIPTION
 280db45a3dd70e0d9be019236145663b *LICENSE
 77689241de4c2034acc64a2ac090bd05 *NAMESPACE
-f616a849df3417083c2e53532753bfd6 *NEWS.md
+b86ea54726d69598d487f7af952edb04 *NEWS.md
 5704b8b5643621bab80d40eb912aea76 *R/getRad-package.R
 759678852f8883bdb178b6f1ae10b3ad *R/get_pvol.R
 9dae2a69c1f6ff0f379b1a5df75ac2be *R/get_pvol_at.R
@@ -11,7 +11,7 @@ cae83125b5320304cb53abf5ae672f3a *R/get_pvol_dk.R
 66abfe204ad5929e955f717fc7a79a62 *R/get_pvol_ee.R
 fa4ac8ca4cc05d7c389916fd348f2a36 *R/get_pvol_fi.R
 8da97693dff189722265e70d21585956 *R/get_pvol_nl.R
-2ee399023419a0fc3206e742e11da097 *R/get_pvol_ord.R
+a0278f4cfa425f2dc6fd6992ad3ebedb *R/get_pvol_ord.R
 c85605b7353efa2ab59f3ad8c93da5b7 *R/get_pvol_ro.R
 5d3386adaa6ef5b157b841b89c8f6768 *R/get_pvol_se.R
 4c4529f1b809a52a85f8f1e9496b0b7c *R/get_pvol_sk.R
@@ -36,10 +36,10 @@ dc6356a439d19075ec0d1c29b17f3014 *R/utils.R
 bc521b96e523576cc05f57445a477da8 *R/utils_vpts_rmi.R
 08921d689fbbc12c5cbddc7309f48596 *R/zzz.R
 c2493c3c8396be7c285a79a85daabaff *README.md
-47dbdb81c1d1ebfc13544ce5ff4a61e6 *build/vignette.rds
-743222b7ee7420db0d56e9e8b95fd17c *inst/doc/supported_sources.R
-1e05651b3856dc8d475b4a1e6776573c *inst/doc/supported_sources.Rmd
-a8366f9a87fef024e6b5a840199aaa56 *inst/doc/supported_sources.html
+d3a5696d2e501789e55e2f88eec2c1c4 *build/vignette.rds
+d1485f6729e8e34808c9b90ea6cf8f61 *inst/doc/supported_sources.R
+99111a85d7babe6752b27dcb6445621b *inst/doc/supported_sources.Rmd
+d97d4311a5f77dadc3f034321082eca1 *inst/doc/supported_sources.html
 48a1c3034ac11314ccf55e9d39cdb4fb *inst/extra/KNMI_vol_h5_to_ODIM_h5.c
 b035cb777fafaa142ac0bef068e50ae8 *man/figures/README-example-1.png
 4f9acde41fe13dc44853ac667e639b03 *man/figures/README-example-2.png
@@ -63,8 +63,8 @@ e6e1190fde03f724eabefea569e08d94 *tests/testthat/test-get_pvol_de.R
 1771cd1fc98b07e004a76a6e0bf3408b *tests/testthat/test-get_pvol_ee.R
 138f7cd00a6112778ffa76510bed89b2 *tests/testthat/test-get_pvol_fi.R
 25b5b40bcd58481e26d02aa1734c98e9 *tests/testthat/test-get_pvol_nl.R
-32bc0086e392ea7dd7d5a01a6d2935bc *tests/testthat/test-get_pvol_ord.R
-7343d3369922845e86591a8bdcdbdbe6 *tests/testthat/test-get_pvol_ro.R
+2d9a4204a0125c17ad50539fe7c86e8b *tests/testthat/test-get_pvol_ord.R
+b68d2df3173a91af6928fe85a112c8dd *tests/testthat/test-get_pvol_ro.R
 9fc9a3927de37b64376c6360262d026f *tests/testthat/test-get_pvol_se.R
 7a64f356915330e56b54091aa0caae45 *tests/testthat/test-get_pvol_sk.R
 a08f68418111c7db1d436acbed9d3c29 *tests/testthat/test-get_pvol_us.R
@@ -79,8 +79,8 @@ e23778ddd32419f839c8d27a42e04082 *tests/testthat/test-get_vpts_local.R
 cb98dc5484311621f11b7d7b8244e4c4 *tests/testthat/test-get_vpts_local_aloft.R
 03491d1fcc3fae8185f8184e220eb739 *tests/testthat/test-get_vpts_local_dark_ecology.R
 76aea129d910bb004f62ec2989d47921 *tests/testthat/test-get_vpts_rmi.R
-c5e49917bf2e99192990b78e2aac3360 *tests/testthat/test-get_weather_radars.R
+6998636ab80965800d5cc1a4ad88fcaf *tests/testthat/test-get_weather_radars.R
 ef67840df070a10a165edce1599c9c85 *tests/testthat/test-secrets.R
 6f3e674f280d135f61434946bec1a8cf *tests/testthat/test-utils-rmi.R
 2c41a55582b0df6bdcfeb4bee87225fe *tests/testthat/test-utils.R
-1e05651b3856dc8d475b4a1e6776573c *vignettes/supported_sources.Rmd
+99111a85d7babe6752b27dcb6445621b *vignettes/supported_sources.Rmd

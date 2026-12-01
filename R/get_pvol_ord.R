@@ -316,13 +316,17 @@ get_pvol_ord <- function(radar, time, ..., call = rlang::caller_env()) {
     "getRad.opera_ord_base_url",
     default = "s3.waw3-1.cloudferro.com"
   )
+  ord_bucket <- getOption(
+    "getRad.opera_ord_bucket",
+    default = "openradar-24h"
+  )
   rlang::check_installed(
     "aws.s3",
     reason = "to download data from the Opera open radar data."
   )
   # list all keys for a radar and time combination
   keys <- aws.s3::get_bucket_df(
-    "openradar-24h",
+    ord_bucket,
     prefix = glue::glue(
       '{format(time,"%Y/%m/%d", tz="UTC")}/{toupper(substr(1,2,x=radar))}/{tolower(radar)}'
     ),
@@ -343,7 +347,8 @@ get_pvol_ord <- function(radar, time, ..., call = rlang::caller_env()) {
     cli::cli_abort(
       c(
         x = "No data was found for the selected combination of radar and time.",
-        i = "Make sure a valid odim code is used to identify the radar and a timestamp within the last 24 hours."
+        i = "Make sure a valid odim code is used to identify the radar and a timestamp within the last 24 hours.",
+        i = "This error can also occur when there is (temporarily) no data for a radar."
       ),
       class = "getRad_error_ord_no_keys_found",
       call = call
@@ -364,7 +369,7 @@ get_pvol_ord <- function(radar, time, ..., call = rlang::caller_env()) {
       ~ aws.s3::s3read_using(
         object = .x,
         bioRad::read_pvolfile,
-        bucket = "openradar-24h",
+        bucket = ord_bucket,
         opts = list(
           base_url = base_url,
           region = ""
@@ -378,7 +383,7 @@ get_pvol_ord <- function(radar, time, ..., call = rlang::caller_env()) {
       ~ aws.s3::s3read_using(
         object = .x,
         read_scan,
-        bucket = "openradar-24h",
+        bucket = ord_bucket,
         opts = list(
           base_url = base_url,
           region = ""
